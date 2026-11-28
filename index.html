@@ -22,7 +22,8 @@
       --faint: #cbc5b8;
       --accent: #087b90;
       --accent-strong: #005f72;
-      --orange: #e8752d;
+      --orange: #ff6a00;
+      --orange-strong: #d95300;
       --blue: #2c79bb;
       --nav-bg: rgba(244, 240, 231, .88);
       --shadow: 0 24px 60px rgba(42, 37, 28, .14);
@@ -40,7 +41,8 @@
         --faint: #4d504b;
         --accent: #55c0d1;
         --accent-strong: #79d5e2;
-        --orange: #f09050;
+        --orange: #ff7d2a;
+        --orange-strong: #ffa25e;
         --blue: #6da8dc;
         --nav-bg: rgba(23, 25, 24, .9);
         --shadow: 0 28px 70px rgba(0, 0, 0, .34);
@@ -61,6 +63,7 @@
       line-height: 1.65;
       text-rendering: optimizeLegibility;
     }
+    ::selection { background: var(--orange); color: #fff; }
     img { display: block; max-width: 100%; }
     a { color: inherit; }
     button, a { -webkit-tap-highlight-color: transparent; }
@@ -100,30 +103,33 @@
     .nav-link::after {
       content: "";
       position: absolute; left: 0; right: 100%; bottom: 21px;
-      height: 2px; background: var(--ink);
+      height: 2px; background: var(--orange);
       transition: right .25s ease-out;
     }
-    .nav-link:hover, .nav-link.active { color: var(--ink); }
+    .nav-link:hover { color: var(--ink); }
+    .nav-link.active { color: var(--orange-strong); }
     .nav-link:hover::after, .nav-link.active::after { right: 0; }
     .monogram {
       width: 48px; aspect-ratio: 1; border-radius: 50%;
       display: grid; place-items: center;
-      background: var(--ink); color: var(--bg);
+      background: var(--orange); color: #fff;
       font-family: "Archivo", sans-serif; font-size: 1.12rem; font-weight: 800;
       text-decoration: none;
-      box-shadow: 0 8px 24px rgba(26, 27, 25, .16);
+      box-shadow: 0 10px 26px rgba(255, 106, 0, .38);
+      transition: background .2s ease-out, box-shadow .2s ease-out;
     }
+    .monogram:hover { background: var(--orange-strong); color: #fff; box-shadow: 0 12px 30px rgba(255, 106, 0, .5); }
     .social-icon {
       width: 44px; height: 44px;
       display: grid; place-items: center;
-      color: var(--muted); text-decoration: none;
+      color: var(--orange); text-decoration: none;
       border-radius: 50%;
       transition: color .2s ease-out, background .2s ease-out, transform .2s ease-out;
     }
     .social-icon svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-    .social-icon:hover { color: var(--ink); background: var(--bg-soft); transform: translateY(-2px); }
-    .social-icon.pending { opacity: .34; cursor: default; }
-    .social-icon.pending:hover { transform: none; background: transparent; color: var(--muted); }
+    .social-icon:hover { color: #fff; background: var(--orange); transform: translateY(-2px); }
+    .social-icon.pending { opacity: .45; cursor: default; color: var(--orange); }
+    .social-icon.pending:hover { transform: none; background: transparent; color: var(--orange); }
 
     .hero {
       min-height: calc(100svh - 86px);
@@ -140,6 +146,13 @@
       aspect-ratio: 22 / 23;
       margin: auto;
     }
+    .portrait-wrap::after {
+      content: "";
+      position: absolute; right: -4%; bottom: 2%;
+      width: 46%; aspect-ratio: 1; border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 106, 0, .22), transparent 68%);
+      pointer-events: none;
+    }
     .portrait {
       width: 100%; height: 100%;
       object-fit: contain;
@@ -149,9 +162,16 @@
     .hero-copy { position: relative; padding-bottom: 56px; }
     .role {
       margin: 0 0 18px;
-      color: var(--accent-strong);
+      display: flex; align-items: center; gap: 12px;
+      color: var(--orange-strong);
       font-family: "Archivo", sans-serif;
       font-weight: 700; font-size: .84rem; letter-spacing: .075em; text-transform: uppercase;
+    }
+    .role::before {
+      content: "";
+      flex: none;
+      width: 30px; height: 3px;
+      background: var(--orange);
     }
     h1, h2, h3 { font-family: "Archivo", sans-serif; margin-top: 0; letter-spacing: -.04em; }
     h1 {
@@ -161,27 +181,36 @@
       font-weight: 800;
       text-wrap: balance;
     }
-    h1 span { display: block; }
+    h1 > span { display: block; }
+    h1 .accent-word {
+      color: var(--orange-strong);
+      text-decoration: underline;
+      text-decoration-color: var(--orange);
+      text-decoration-thickness: .07em;
+      text-underline-offset: .12em;
+    }
     .hero-bio { max-width: 640px; margin: 0; color: var(--muted); font-size: clamp(1.04rem, 1.5vw, 1.2rem); }
     .hero-actions { display: flex; align-items: center; gap: 28px; margin-top: 34px; }
     .button {
       min-height: 52px; padding: 0 22px;
       display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-      background: var(--ink); color: var(--bg);
+      background: var(--orange); color: #fff;
       font-family: "Archivo", sans-serif; font-size: .88rem; font-weight: 700;
       text-decoration: none;
-      box-shadow: 0 12px 25px rgba(28, 29, 27, .14);
-      transition: transform .2s ease-out, box-shadow .2s ease-out;
+      box-shadow: 0 14px 30px rgba(255, 106, 0, .38);
+      transition: transform .2s ease-out, box-shadow .2s ease-out, background .2s ease-out;
     }
-    .button:hover { transform: translateY(-2px); box-shadow: 0 17px 30px rgba(28, 29, 27, .2); }
+    .button:hover { transform: translateY(-2px); background: var(--orange-strong); color: #fff; box-shadow: 0 18px 34px rgba(255, 106, 0, .5); }
     .button svg, .text-link svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
     .text-link {
       min-height: 48px; display: inline-flex; align-items: center; gap: 7px;
       font-family: "Archivo", sans-serif; font-size: .9rem; font-weight: 700;
       text-decoration-thickness: 1.5px; text-underline-offset: 7px;
+      transition: color .2s ease-out;
     }
+    .text-link:hover { color: var(--orange-strong); }
     .bulb {
-      position: absolute; right: 2%; bottom: 0; width: 70px; color: var(--ink);
+      position: absolute; right: 2%; bottom: 0; width: 70px; color: var(--orange);
       transform: rotate(10deg);
     }
     .bulb path, .bulb line { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
@@ -193,19 +222,20 @@
       display: grid; grid-template-columns: minmax(180px, .38fr) minmax(0, 1fr);
       gap: 36px; align-items: start; margin-bottom: 58px;
     }
-    .section-index { margin: .4rem 0 0; color: var(--accent-strong); font-weight: 700; font-size: .86rem; letter-spacing: .08em; text-transform: uppercase; }
+    .section-index { margin: .4rem 0 0; color: var(--orange-strong); font-weight: 700; font-size: .86rem; letter-spacing: .08em; text-transform: uppercase; }
     h2 { margin-bottom: 0; font-size: clamp(2.45rem, 5vw, 5rem); line-height: 1.02; font-weight: 800; }
     .about-grid { display: grid; grid-template-columns: .84fr 1.16fr; gap: clamp(48px, 8vw, 110px); }
     .lead { margin: 0; color: var(--muted); font-size: clamp(1.18rem, 2.1vw, 1.5rem); line-height: 1.55; }
     .skills-wrap { margin-top: 42px; }
     .skills-wrap h3 { margin-bottom: 20px; font-size: 1rem; letter-spacing: 0; }
     .skills { display: flex; flex-wrap: wrap; gap: 10px 12px; }
-    .skill { padding: 8px 14px; background: var(--surface); color: var(--ink); font-size: .9rem; font-weight: 600; box-shadow: 0 8px 24px rgba(45, 39, 28, .055); }
+    .skill { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; background: var(--surface); color: var(--ink); font-size: .9rem; font-weight: 600; box-shadow: 0 8px 24px rgba(45, 39, 28, .055); }
+    .skill::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--orange); }
     .timeline { position: relative; }
     .timeline::before { content: ""; position: absolute; left: 8px; top: 8px; bottom: 8px; width: 1px; background: var(--faint); }
     .timeline-item { position: relative; padding: 0 0 48px 42px; }
     .timeline-item:last-child { padding-bottom: 0; }
-    .timeline-dot { position: absolute; left: 0; top: 7px; width: 17px; height: 17px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 6px var(--bg-soft); }
+    .timeline-dot { position: absolute; left: 0; top: 7px; width: 17px; height: 17px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 0 6px var(--bg-soft), 0 0 14px rgba(255, 106, 0, .45); }
     .timeline-time { margin: 0 0 7px; color: var(--accent-strong); font-weight: 700; }
     .timeline h3 { margin-bottom: 4px; font-size: clamp(1.25rem, 2vw, 1.55rem); letter-spacing: -.025em; }
     .company { margin: 0 0 10px; font-weight: 600; }
@@ -228,7 +258,7 @@
     .network-diagram { position: absolute; inset: 0; width: 100%; height: 100%; }
     .network-diagram line { stroke: rgba(92, 215, 230, .35); stroke-width: 1.2; }
     .network-diagram circle { fill: #67d6e4; filter: drop-shadow(0 0 8px rgba(74, 211, 229, .8)); }
-    .network-diagram .major { fill: #f2914b; }
+    .network-diagram .major { fill: #ff7d2a; filter: drop-shadow(0 0 9px rgba(255, 125, 42, .85)); }
     .project-label {
       position: absolute; left: 38px; bottom: 34px;
       color: rgba(255,255,255,.7); font: 600 .76rem "Archivo", sans-serif; letter-spacing: .08em; text-transform: uppercase;
@@ -238,7 +268,8 @@
     .project-copy h3 { margin-bottom: 20px; font-size: clamp(2.3rem, 4vw, 4.5rem); line-height: 1; }
     .project-copy p { margin: 0 0 28px; color: rgba(255,255,255,.7); }
     .project-links { display: flex; flex-wrap: wrap; gap: 16px 26px; }
-    .project-links a { min-height: 44px; display: inline-flex; align-items: center; color: #fff; font-weight: 700; text-underline-offset: 6px; }
+    .project-links a { min-height: 44px; display: inline-flex; align-items: center; color: #fff; font-weight: 700; text-underline-offset: 6px; transition: color .2s ease-out; }
+    .project-links a:hover { color: #ffa25e; }
 
     .articles-list { border-top: 1px solid var(--faint); }
     .article-row {
@@ -247,7 +278,7 @@
       padding: 31px 0;
       border-bottom: 1px solid var(--faint);
     }
-    .article-no { color: var(--accent-strong); font: 700 .86rem "Archivo", sans-serif; letter-spacing: .08em; }
+    .article-no { color: var(--orange-strong); font: 700 .86rem "Archivo", sans-serif; letter-spacing: .08em; }
     .article-row h3 { margin: 0; font-size: clamp(1.23rem, 2vw, 1.55rem); letter-spacing: -.025em; }
     .article-row p { margin: 0; color: var(--muted); }
 
@@ -366,7 +397,7 @@
 
       <div class="hero-copy reveal">
         <p class="role">IT Network Specialist</p>
-        <h1 id="hero-title"><span>Mengubah</span><span>jaringan jadi</span><span>koneksi andal.</span></h1>
+        <h1 id="hero-title"><span>Mengubah</span><span>jaringan jadi</span><span>koneksi <span class="accent-word">andal.</span></span></h1>
         <p class="hero-bio">Saya Abdurrohman, praktisi IT yang berpengalaman sejak 2016 dalam support, infrastruktur jaringan, dan troubleshooting. Fokus saya sederhana: sistem yang stabil, aman, dan mudah dipelihara.</p>
         <div class="hero-actions">
           <a class="button" href="#about">Ringkasan
